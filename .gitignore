@@ -1,0 +1,6 @@
+configuracao/config.local.php
+error.log
+armazenamento/comprovantes/*
+!armazenamento/comprovantes/.gitkeep
+armazenamento/sessoes/*
+!armazenamento/sessoes/.gitkeep

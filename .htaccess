@@ -1,0 +1,9 @@
+# Para hospedagens onde a raiz do site é esta pasta (sem poder apontar para /publico).
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    # Já está dentro de publico/? Então não reescreve de novo (evita laço)
+    RewriteCond %{REQUEST_URI} !^/publico/
+    RewriteRule ^(.*)$ publico/$1 [L]
+</IfModule>
