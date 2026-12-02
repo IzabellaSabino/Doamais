@@ -1,41 +1,20 @@
--- =====================================================================
--- DoaMais: ÚNICO arquivo de banco de dados.
--- Serve para InfinityFree, qualquer hospedagem e localhost (XAMPP).
---
--- COMO USAR
---   1) Crie o banco (InfinityFree: painel > MySQL Databases; XAMPP: phpMyAdmin > Novo,
---      com o nome bd_doamais e utf8mb4_unicode_ci).
---   2) No phpMyAdmin, clique no banco na lateral esquerda (para ele ficar selecionado)
---      > aba Importar > escolha este arquivo.
---   Pode importar mais de uma vez: nada é duplicado nem apagado.
---
--- Traz as 5 tabelas, as 8 lojas parceiras (com site oficial), os cupons e só o
--- administrador master:  master@doamais.com   senha inicial: doamais123
--- ⚠ Entre em /admin/entrar e troque a senha em "Alterar senha" ANTES de divulgar o site.
---
--- RECOMEÇAR DO ZERO (apaga TUDO): tire o "-- " do início das linhas abaixo e importe.
--- SET FOREIGN_KEY_CHECKS = 0;
--- DROP TABLE IF EXISTS resgates, cupons, lojas_parceiras, doacoes, usuarios;
--- SET FOREIGN_KEY_CHECKS = 1;
--- =====================================================================
-
 CREATE TABLE IF NOT EXISTS usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,                 -- nome da pessoa ou do hospital
+    nome VARCHAR(100) NOT NULL,                 
     email VARCHAR(150) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
-    tipo_sanguineo VARCHAR(5) NULL,             -- só doadores
-    sexo ENUM('M', 'F') NULL,                   -- só doadores
-    data_nascimento DATE NULL,                  -- só doadores
-    peso DECIMAL(5,2) NULL,                     -- só doadores
+    tipo_sanguineo VARCHAR(5) NULL,             
+    sexo ENUM('M', 'F') NULL,                   
+    data_nascimento DATE NULL,                  
+    peso DECIMAL(5,2) NULL,                     
     -- só hospitais
-    cnpj CHAR(14) NULL UNIQUE,                  -- somente dígitos
-    responsavel VARCHAR(100) NULL,              -- pessoa responsável pelo hospital
+    cnpj CHAR(14) NULL UNIQUE,                  
+    responsavel VARCHAR(100) NULL,              
     endereco VARCHAR(200) NULL,
     cidade VARCHAR(80) NULL,
     uf CHAR(2) NULL,
     -- só administradores
-    cpf CHAR(11) NULL UNIQUE,                   -- somente dígitos
+    cpf CHAR(11) NULL UNIQUE,                   
     cargo VARCHAR(80) NULL,
     -- hospitais e administradores
     telefone VARCHAR(20) NULL,
@@ -51,7 +30,7 @@ CREATE TABLE IF NOT EXISTS doacoes (
     usuario_id INT NOT NULL,
     data_doacao DATE NOT NULL,
     local_coleta VARCHAR(150) NOT NULL,
-    local_cnpj CHAR(14) NULL,                   -- CNPJ do hemocentro/hospital escolhido na busca
+    local_cnpj CHAR(14) NULL,                  
     local_cidade VARCHAR(80) NULL,
     local_uf CHAR(2) NULL,
     comprovante_path VARCHAR(255) NOT NULL, 
@@ -64,7 +43,7 @@ CREATE TABLE IF NOT EXISTS lojas_parceiras (
     nome VARCHAR(100) NOT NULL, 
     logo_url VARCHAR(255),
     categoria VARCHAR(80) NOT NULL,
-    site_url VARCHAR(255) NULL                  -- site oficial da loja (botão "Ver cupons")
+    site_url VARCHAR(255) NULL                 
 );
 
 CREATE TABLE IF NOT EXISTS cupons (
@@ -102,7 +81,6 @@ INSERT IGNORE INTO lojas_parceiras (id, nome, logo_url, categoria, site_url) VAL
 (7, 'Cinemark', NULL, 'Cinema', 'https://www.cinemark.com.br'),
 (8, 'Droga Raia', NULL, 'Farmácia e bem-estar', 'https://www.drogaraia.com.br');
 
--- Os cupons só entram se a tabela ainda estiver vazia (assim reimportar não duplica nada)
 INSERT INTO cupons (loja_id, titulo, pontos_necessarios)
 SELECT * FROM (
     SELECT 1 AS loja_id, '30% de desconto no iFood' AS titulo, 100 AS pontos_necessarios
