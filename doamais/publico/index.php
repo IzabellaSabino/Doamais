@@ -1,8 +1,4 @@
 <?php
-/**
- * ÚNICO ponto de entrada do DoaMais: todo endereço passa por aqui.
- * As rotas ficam em rotas/ (uma lista por área do sistema).
- */
 if (PHP_VERSION_ID < 70400) {
     http_response_code(500);
     exit('O DoaMais precisa de PHP 7.4 ou mais novo. Versão deste servidor: ' . PHP_VERSION
