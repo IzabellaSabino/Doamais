@@ -1,9 +1,5 @@
 <?php
-/**
- * Painel de gestão.
- *  - Doações: hospital, admin e admin master aprovam/recusam comprovantes.
- *  - Contas:  admin master aprova administradores e hospitais; admin aprova hospitais.
- */
+
 class PainelControlador extends Controlador
 {
     // ---------- Doações ----------
