@@ -1,11 +1,5 @@
 <?php
-/**
- * Entrar, criar conta e sair. Cada tipo de usuário tem a sua própria "porta":
- *   doador   → /entrar           e /registro
- *   hospital → /hospital/entrar  e /hospital/registro   (nome, CNPJ, responsável, endereço...)
- *   admin    → /admin/entrar     e /admin/registro      (nome, CPF, cargo...)
- * O administrador master entra pela porta do admin (é criado direto no banco).
- */
+
 class AuthControlador extends Controlador
 {
     public const TIPOS_SANGUINEOS = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'];
